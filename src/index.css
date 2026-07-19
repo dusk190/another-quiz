@@ -1,0 +1,180 @@
+@font-face {
+  font-family: 'Inter';
+  src: url('./assets/fonts/inter-v20-cyrillic_cyrillic-ext_latin-500.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* #region Сброс дефолтных стилей */
+/* Reset and base styles  */
+* {
+	padding: 0px;
+	margin: 0px;
+	border: none;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+/* Links */
+
+a, a:link, a:visited  {
+    text-decoration: none;
+}
+
+a:hover  {
+    text-decoration: none;
+}
+
+/* Common */
+
+aside, nav, footer, header, section, main {
+	display: block;
+}
+
+h1, h2, h3, h4, h5, h6, p {
+    font-size: inherit;
+	font-weight: inherit;
+}
+
+ul, ul li {
+	list-style: none;
+}
+
+img {
+	vertical-align: top;
+}
+
+img, svg {
+	max-width: 100%;
+	height: auto;
+}
+
+address {
+  font-style: normal;
+}
+
+/* Form */
+
+input, textarea, button, select {
+	font-family: inherit;
+    font-size: inherit;
+    color: inherit;
+    background-color: transparent;
+}
+
+input::-ms-clear {
+	display: none;
+}
+
+textarea {
+	resize: vertical;
+}
+
+button, input[type="submit"] {
+    display: inline-block;
+    box-shadow: none;
+    background-color: transparent;
+    background: none;
+    cursor: pointer;
+}
+
+button::-moz-focus-inner {
+	padding: 0;
+	border: 0;
+}
+
+label {
+	cursor: pointer;
+}
+
+legend {
+	display: block;
+}
+
+input[type='file'] {
+	max-width: 100%;
+}
+/* #endregion */
+
+/*------------------------*/
+html {
+  font-size: 62.5%;
+}
+
+@media (max-width: 1024px) {
+  html {
+    font-size: 56.25%;
+  }
+}
+
+@media (max-width: 480px) {
+  html {
+    font-size: 50%; 
+  }
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  min-height: 100dvh;
+  margin: 0;
+}
+
+h2 {
+  font-size: 3rem;
+}
+
+h3 {
+  font-size: 2.2rem;
+}
+
+.prim-input {
+  width: 100%;
+  box-sizing: border-box;
+  display: block;
+  height: 3.3rem;
+  /* margin: auto; */
+
+  font-size: 1.8rem;
+  font-family: 'Inter', sans-serif;
+  
+  border-radius: 1rem;
+  border-width: 0.2rem;
+  border-style: solid;
+  border-color: #A1A1A1;
+  background-color: #EFEFEF;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+.prim-input::placeholder {
+  color: #979797;
+}
+
+.prim-button {
+  box-sizing: border-box;
+  display: block;
+  height: 3.3rem;
+
+  font-size: 1.8rem;
+
+  border-radius: 1rem;
+  border-width: 0.2rem;
+  border-style: solid;
+  border-color: #A1A1A1;
+  padding: 0 1rem;
+
+  
+  background-color: #fffdfd;
+  box-shadow: 4px 4px 4px 0 rgb(0 0 0 / 25%);
+  /* а ещё можно через #FFFFFF40, 40 - 1/4 от FF в шестнад*/
+}
+
+.prim-button:hover {
+  background-color: #dadada;
+  transition: 0.2s;
+}

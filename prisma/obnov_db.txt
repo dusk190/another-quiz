@@ -1,0 +1,6 @@
+Для вайпа бд
+npx prisma db push --force-reset
+
+
+Для миграции данных в обновленную бд с добавлением каких-нибудь полей (через SQL скрипт с названием add_new_field_to_user)
+npx prisma migrate dev --name add_new_field_to_user

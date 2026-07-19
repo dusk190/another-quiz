@@ -1,0 +1,69 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db?connection_limit=1&pool_timeout=0&busy_timeout=10000"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id       Int    @id @default(autoincrement())
+  login    String @unique
+  password String // захешированный
+  name     String
+
+  quizes   Quiz[]
+  sessions GameSession[]
+  playedResults GameResult[] 
+}
+
+model Quiz {
+  id          Int        @id @default(autoincrement())
+  title       String
+
+  authorId    Int
+  author      User       @relation(fields: [authorId], references: [id])
+  questions   Question[]
+}
+
+model Question {
+  id             Int    @id @default(autoincrement())
+  text           String
+  image          String
+  options        String // Варианты ответа по типу "Вариант1,,Вариант2,,Вариант3,,Вариант4"
+  correctAnswers String // Правильные варианты по типу "0,1,3" или "1"
+  timeLimit      Int
+
+  quizId         Int
+  quiz           Quiz   @relation(fields: [quizId], references: [id], onDelete: Cascade)
+}
+
+model GameSession {
+  id        Int          @id @default(autoincrement())
+  quizTitle String
+  createdAt DateTime     @default(now())
+  
+  hostId    Int
+  host      User         @relation(fields: [hostId], references: [id])
+  
+  results   GameResult[]
+}
+
+model GameResult {
+  id         Int         @id @default(autoincrement())
+  playerName String
+  score      Int
+  rank       Int
+  
+  sessionId Int
+  session   GameSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+
+  userId     Int?
+  user       User?       @relation(fields: [userId], references: [id])
+}
